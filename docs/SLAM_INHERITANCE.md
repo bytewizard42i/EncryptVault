@@ -70,3 +70,28 @@ unsolved in the new design until EncryptVault fills it.
 The README's "Future: integration with Midnight Network" line is no
 longer a generic aspiration — the concrete shape of that integration is
 this document plus SLAM_PROTOCOL.md. Updated in place Nov 26 2026.
+
+## Update — same day, evening: the design matured past this document's first version
+
+Two additions landed in the canonical spec
+(`CryptoSure_pro_app_private/docs/02-product/SLAM_PROTOCOL.md`)
+after this bridge was written. Recording them here so EncryptVault's copy
+of the picture is current:
+
+1. **The key-management half is now specified.** Split shares (user backup /
+   device salt / guardian, 2-of-3), ideally never reconstructed even at
+   signing time (threshold/MPC). The sliding of keys is enforced at the
+   CONTRACT layer (epoch keys), so the shares themselves stay static —
+   which means EncryptVault's job is even simpler than feared: it stores a
+   static share well. No ratchet state, no synchronization burden. This
+   repo's storage problem is exactly the storage problem it always was;
+   the architecture around it got better, not more demanding.
+2. **The escalation ladder.** Velocity caps that, when hit, demand additional
+   co-signatures — and silence past the window escalates automatically to
+   hardened lockdown. Relevance here: the guardian share in EncryptVault's
+   2-of-3 scheme and the co-signer in the ladder can be the SAME party and
+   the SAME machinery. One recovery/escalation infrastructure serves both
+   the key-splitting design and the valve design. If EncryptVault is ever
+   productized inside this architecture, that shared guardian role is its
+   natural home — not just passive share storage but the availability
+   layer the ladder depends on.
