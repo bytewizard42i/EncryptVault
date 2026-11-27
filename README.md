@@ -58,7 +58,7 @@ EncryptVault represents the **earliest product** in the EnterpriseZK portfolio. 
 ## Technology
 
 - **Current**: Python-based encryption utility (v2-H4)
-- **Future**: Integration with Midnight Network for ZK-enhanced key management
+- **Future**: Integration with Midnight Network — now concretely specified: see [`docs/SLAM_INHERITANCE.md`](docs/SLAM_INHERITANCE.md) for how the 2026 SLAM/contract-layer architecture inherits this repo's Shamir splitting and what it replaces
 - **Hardware**: Hardware device component in planning
 
 ---
